@@ -46,9 +46,11 @@ export function NewYearBanner() {
   return (
     <section className="new-year-banner" aria-labelledby="new-year-title">
       <div className="new-year-decoration" aria-hidden="true">
-        <span><Sparkle size={12} strokeWidth={1.5} /></span>
-        <span><Snowflake size={30} strokeWidth={1.2} /></span>
-        <span><Sparkle size={16} strokeWidth={1.5} /></span>
+        <span className="new-year-bauble new-year-bauble-small" />
+        <span className="new-year-bauble new-year-bauble-large" />
+        <span className="new-year-bauble new-year-bauble-medium" />
+        <Snowflake className="new-year-flake" size={16} strokeWidth={1.4} />
+        <Sparkle className="new-year-sparkle" size={10} strokeWidth={1.5} />
       </div>
       <div className="new-year-copy">
         <p id="new-year-title">{celebrating ? 'Yeni iliniz mübarək!' : 'Yeni ilə geri sayım'}</p>

@@ -21,38 +21,86 @@
   pointer-events: none;
 }
 
-.new-year-decoration span {
+.new-year-bauble {
   position: absolute;
   top: 0;
   display: grid;
   justify-items: center;
-  gap: 2px;
+  width: var(--ball-size);
+  transform-origin: top center;
+}
+
+.new-year-bauble::before {
+  content: "";
+  width: 5px;
+  height: var(--thread-length);
+  border-bottom: 3px solid #9a793e;
+  background: linear-gradient(#a18b60, #a18b60) center / 1px 100% no-repeat;
+}
+
+.new-year-bauble::after {
+  content: "";
+  width: var(--ball-size);
+  height: var(--ball-size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #fff3f0 0, #fca3a4 9%, #d53940 28%, #b31928 56%, #770c21 85%);
+  box-shadow: 0 2px 3px #831d322d;
+}
+
+.new-year-bauble-small {
+  left: 3px;
+  --ball-size: 13px;
+  --thread-length: 20px;
+  --sway: -12deg;
+  --sway-delay: 100ms;
+}
+
+.new-year-bauble-large {
+  left: 25px;
+  --ball-size: 22px;
+  --thread-length: 31px;
+  --sway: 13deg;
+  --sway-delay: 0ms;
+}
+
+.new-year-bauble-medium {
+  left: 54px;
+  --ball-size: 16px;
+  --thread-length: 17px;
+  --sway: -10deg;
+  --sway-delay: 180ms;
+}
+
+.new-year-flake,
+.new-year-sparkle {
+  position: absolute;
+}
+
+.new-year-flake {
+  left: 0;
+  top: 42px;
+  color: #4a7098;
+}
+
+.new-year-sparkle {
+  right: 5px;
+  top: 44px;
   color: #8a6a33;
 }
 
-.new-year-decoration span::before {
-  content: "";
-  width: 1px;
-  height: 19px;
-  background: currentColor;
-  opacity: .48;
+@media (prefers-reduced-motion: no-preference) {
+  .new-year-bauble {
+    animation: new-year-sway 4.4s ease-in-out var(--sway-delay) both;
+  }
 }
 
-.new-year-decoration span:nth-child(2) {
-  left: 18px;
-  color: #3f6692;
-}
-
-.new-year-decoration span:nth-child(2)::before {
-  height: 22px;
-}
-
-.new-year-decoration span:nth-child(3) {
-  right: 6px;
-}
-
-.new-year-decoration span:nth-child(3)::before {
-  height: 36px;
+@keyframes new-year-sway {
+  0% { transform: rotate(var(--sway)); }
+  19% { transform: rotate(calc(var(--sway) * -.72)); }
+  38% { transform: rotate(calc(var(--sway) * .45)); }
+  57% { transform: rotate(calc(var(--sway) * -.25)); }
+  76% { transform: rotate(calc(var(--sway) * .11)); }
+  100% { transform: rotate(0deg); }
 }
 
 .new-year-copy p {
