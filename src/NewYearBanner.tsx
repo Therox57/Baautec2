@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Snowflake, Sparkle } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Snowflake, Volume2 } from 'lucide-react'
 import './new-year-banner.css'
 
 // The season uses Baku midnight regardless of the visitor's time zone.
@@ -10,6 +10,16 @@ const seasonEnd = Date.parse('2027-01-08T00:00:00+04:00')
 
 export function NewYearBanner() {
   const [now, setNow] = useState(Date.now)
+  const chime = useRef<HTMLAudioElement>(null)
+
+  function playChime() {
+    const audio = chime.current
+    if (!audio) return
+    audio.currentTime = 0
+    void audio.play().catch(() => {
+      // Sound can be unavailable when the browser or device blocks playback.
+    })
+  }
 
   useEffect(() => {
     let timeout: number
@@ -45,13 +55,22 @@ export function NewYearBanner() {
 
   return (
     <section className="new-year-banner" aria-labelledby="new-year-title">
-      <div className="new-year-decoration" aria-hidden="true">
-        <span className="new-year-bauble new-year-bauble-small" />
-        <span className="new-year-bauble new-year-bauble-large" />
-        <span className="new-year-bauble new-year-bauble-medium" />
-        <Snowflake className="new-year-flake" size={16} strokeWidth={1.4} />
-        <Sparkle className="new-year-sparkle" size={10} strokeWidth={1.5} />
-      </div>
+      <button
+        type="button"
+        className="new-year-decoration"
+        aria-label="Yeni il zəngini səsləndir"
+        title="Yeni il zəngini səsləndir"
+        onClick={playChime}
+      >
+        <span aria-hidden="true">
+          <span className="new-year-bauble new-year-bauble-small" />
+          <span className="new-year-bauble new-year-bauble-large" />
+          <span className="new-year-bauble new-year-bauble-medium" />
+          <Snowflake className="new-year-flake" size={16} strokeWidth={1.4} />
+          <Volume2 className="new-year-sound-icon" size={13} strokeWidth={1.65} />
+        </span>
+      </button>
+      <audio ref={chime} src="/new-year-chime.wav" preload="auto" />
       <div className="new-year-copy">
         <p id="new-year-title">{celebrating ? 'Yeni iliniz mübarək!' : 'Yeni ilə geri sayım'}</p>
         <time dateTime={newYearDateTime}>

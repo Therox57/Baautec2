@@ -16,9 +16,28 @@
 
 .new-year-decoration {
   position: absolute;
-  inset: 0 auto 0 10px;
+  inset: 0 auto auto 10px;
   width: 76px;
-  pointer-events: none;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  background: transparent;
+  color: #4a7098;
+}
+
+.new-year-decoration:focus-visible {
+  outline: 2px solid #244c83;
+  outline-offset: -2px;
+}
+
+.new-year-decoration:hover,
+.new-year-decoration:focus-visible {
+  color: #18345f;
+}
+
+.new-year-decoration:active .new-year-bauble::after {
+  filter: brightness(1.16);
 }
 
 .new-year-bauble {
@@ -72,7 +91,7 @@
 }
 
 .new-year-flake,
-.new-year-sparkle {
+.new-year-sound-icon {
   position: absolute;
 }
 
@@ -82,10 +101,9 @@
   color: #4a7098;
 }
 
-.new-year-sparkle {
-  right: 5px;
+.new-year-sound-icon {
+  right: 3px;
   top: 44px;
-  color: #8a6a33;
 }
 
 @media (prefers-reduced-motion: no-preference) {
