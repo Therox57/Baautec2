@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { ArrowUpRight, BookOpen, CalendarDays, Check, Clock3, MapPin, MessageCircle, Mic2, Newspaper, PenLine } from 'lucide-react'
 import { clubs, dateLabel, events, instagram, upcomingEvents, writersPlan, type PlannedEvent } from './siteContent'
 
+import { NewYearBanner } from './NewYearBanner'
+
 const icons = { book: BookOpen, pen: PenLine, talk: Mic2 }
 function PageIntro({ title, text }: { title: string; text: string }) {
   return <header className="portal-page-heading"><span className="portal-eyebrow">BAAU TEC / 2026–2027</span><h1>{title}</h1><p>{text}</p></header>
@@ -21,6 +23,7 @@ export function HomePage() {
   const next = upcomingEvents().slice(0, 2)
   return <main className="portal-page">
     <div className="portal-topline"><span>Tələbə portalı</span><span>2026 / 2027</span></div>
+    <NewYearBanner />
     <section className="portal-hero">
       <div className="portal-hero-copy"><span className="portal-eyebrow">Bakı Avrasiya Universiteti</span><h1>Tələbə Elmi<br/>Cəmiyyəti</h1><p>Elmi tədqiqat, kitab müzakirələri, yazı və debat. TEC-in klubları, fəaliyyət planı və üzvlük məlumatları burada.</p><div className="portal-actions"><a className="portal-button portal-button-gold" href="/qeydiyyat">TEC-ə qoşul <ArrowUpRight size={18}/></a><a className="portal-button portal-button-light" href="/klublar">Klublara bax</a></div><span className="portal-hero-note"><Check size={16}/> BAAU tələbələri üçün üzvlük ödənişsizdir</span></div>
       <div className="portal-hero-art"><img src="/baau-tec-official.png" alt="BAAU Tələbə Elmi Cəmiyyətinin loqosu" width="190" height="190"/><span>BAAU TEC<span>Tələbə Elmi Cəmiyyəti</span></span></div>

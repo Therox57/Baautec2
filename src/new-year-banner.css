@@ -1,0 +1,134 @@
+.new-year-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 16px 24px 16px 100px;
+  border: 1px solid #d0ddec;
+  border-radius: 14px;
+  background: #e9f1fa;
+  color: var(--primary);
+}
+
+.new-year-decoration {
+  position: absolute;
+  inset: 0 auto 0 10px;
+  width: 76px;
+  pointer-events: none;
+}
+
+.new-year-decoration span {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: #8a6a33;
+}
+
+.new-year-decoration span::before {
+  content: "";
+  width: 1px;
+  height: 19px;
+  background: currentColor;
+  opacity: .48;
+}
+
+.new-year-decoration span:nth-child(2) {
+  left: 18px;
+  color: #3f6692;
+}
+
+.new-year-decoration span:nth-child(2)::before {
+  height: 22px;
+}
+
+.new-year-decoration span:nth-child(3) {
+  right: 6px;
+}
+
+.new-year-decoration span:nth-child(3)::before {
+  height: 36px;
+}
+
+.new-year-copy p {
+  margin: 0 0 3px;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.new-year-copy time,
+.new-year-countdown dt {
+  color: #465e7c;
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+.new-year-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 272px;
+  margin: 0;
+}
+
+.new-year-countdown div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 3px;
+  border-inline-start: 1px solid #c2d2e5;
+}
+
+.new-year-countdown dd {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+
+@media (max-width: 960px) {
+  .new-year-banner {
+    padding-inline: 86px 14px;
+    gap: 16px;
+  }
+
+  .new-year-countdown {
+    width: 216px;
+  }
+}
+
+@media (max-width: 600px) {
+  .new-year-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px 12px 14px;
+  }
+
+  .new-year-copy {
+    padding-left: 80px;
+    min-height: 40px;
+  }
+
+  .new-year-countdown {
+    width: 100%;
+    border-top: 1px solid #c2d2e5;
+    padding-top: 12px;
+  }
+
+  .new-year-countdown div:first-child {
+    border-inline-start: 0;
+  }
+
+  .new-year-countdown dd {
+    font-size: 1.375rem;
+  }
+}
